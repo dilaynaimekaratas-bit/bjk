@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beşiktaş JK | Şerefli Tarih & Atatürk Bağlılığı (1903)</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cinzel (Tarihi Başlıklar) & Plus Jakarta Sans (Modern Metin) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        bjkBlack: '#09090b',
+                        bjkDark: '#121215',
+                        bjkCard: '#18181c',
+                        bjkRed: '#E30A17',
+                        bjkDarkRed: '#990009',
+                    },
+                    fontFamily: {
+                        serif: ['Cinzel', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Özel Kaydırma Çubuğu */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #09090b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #E30A17;
+        }
+
+        /* Dikey Çizgili Forma Dokusu */
+        .striped-bg {
+            background-image: repeating-linear-gradient(
+                90deg,
+                rgba(255, 255, 255, 0.03) 0px,
+                rgba(255, 255, 255, 0.03) 40px,
+                transparent 40px,
+                transparent 80px
+            );
+        }
+
+        /* Kırmızı-Beyaz Geçiş Modu Stilleri */
+        body.original-colors-mode .accent-red {
+            color: #ffffff !important;
+        }
+        body.original-colors-mode .hero-overlay {
+            background: linear-gradient(135deg, rgba(165, 10, 20, 0.92) 0%, rgba(15, 15, 15, 0.96) 100%) !important;
+        }
+        body.original-colors-mode .dynamic-border {
+            border-color: #E30A17 !important;
+        }
+
+        /* Kart Parlama Efekti */
+        .eagle-card {
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .eagle-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(227, 10, 23, 0.6);
+            box-shadow: 0 20px 40px -15px rgba(227, 10, 23, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-bjkBlack text-white font-sans antialiased selection:bg-bjkRed selection:text-white">
+
+    <!-- ÜST MENÜ (NAVBAR) -->
+    <nav class="fixed w-full z-50 bg-bjkBlack/90 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo & İsim -->
+                <a href="#" class="flex items-center space-x-3 group">
+                    <!-- Minimalist Kartal & Ay-Yıldız Amblem İkonu -->
+                    <div class="w-11 h-11 rounded-full bg-white text-bjkBlack flex items-center justify-center border-2 border-bjkRed shadow-lg group-hover:scale-105 transition">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm0 4.5c1.5 0 2.8.8 3.5 2-.9-.3-1.9-.2-2.7.3.6.7.8 1.6.6 2.5-.6-.5-1.4-.7-2.2-.5-.8-.2-1.6 0-2.2.5-.2-.9 0-1.8.6-2.5-.8-.5-1.8-.6-2.7-.3.7-1.2 2-2 3.5-2zm0 11.5c-2.8-1-5-4.1-5-7.4V7.3l5-1.9 5 1.9v3.3c0 3.3-2.2 6.4-5 7.4z"/>
+                            <circle cx="12" cy="13" r="1.8" fill="#E30A17"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-serif font-bold text-xl tracking-wider block leading-none">BEŞİKTAŞ</span>
+                        <span class="text-[11px] tracking-[0.28em] text-bjkRed font-semibold uppercase">1903 • Türk Sporunun Öncüsü</span>
+                    </div>
+                </a>
+
+                <!-- Masaüstü Menü Bağlantıları -->
+                <div class="hidden md:flex items-center space-x-8 text-sm font-medium">
+                    <a href="#kurulus" class="text-gray-300 hover:text-white transition">1903 Kuruluş</a>
+                    <a href="#renkler" class="text-gray-300 hover:text-white transition">Renklerin Hikayesi</a>
+                    <a href="#ataturk" class="text-gray-300 hover:text-bjkRed transition flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-bjkRed"></span> Atatürk ve Beşiktaş
+                    </a>
+                    <a href="#zaman-tuneli" class="text-gray-300 hover:text-white transition">Zaman Tüneli</a>
+                    <a href="#semboller" class="text-gray-300 hover:text-white transition">Arma & Kara Kartal</a>
+                </div>
+
+                <!-- İnteraktif Tema Değiştirici Buton -->
+                <button id="colorToggleBtn" onclick="toggleHistoricalColors()" class="text-xs font-semibold px-3.5 py-2 rounded-full border border-white/20 hover:border-bjkRed bg-white/5 hover:bg-bjkRed/20 transition flex items-center gap-2 cursor-pointer" title="1903 Kırmızı-Beyaz ve 1913 Siyah-Beyaz temaları arasında geçiş yap">
+                    <span id="themeDot" class="w-2.5 h-2.5 rounded-full bg-white inline-block"></span>
+                    <span id="themeText">1903 Kırmızı-Beyaz Modu</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO BÖLÜMÜ -->
+    <header class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden striped-bg">
+        <!-- Arka Plan Efektleri -->
+        <div class="hero-overlay absolute inset-0 bg-gradient-to-b from-bjkBlack via-bjkBlack/95 to-bjkBlack z-0 transition-all duration-700"></div>
+        <div class="absolute top-1/4 -left-32 w-96 h-96 bg-bjkRed/15 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute bottom-1/4 -right-32 w-96 h-96 bg-white/10 rounded-full blur-[120px] pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <!-- Ay-Yıldız Rozeti -->
+            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/5 border border-white/15 mb-8">
+                <span class="w-2 h-2 rounded-full bg-bjkRed animate-pulse"></span>
+                <span class="text-xs uppercase tracking-[0.25em] text-gray-300 font-semibold">Armasında Ay-Yıldız Taşıyan İlk Türk Kulübü</span>
+            </div>
+
+            <h1 class="font-serif text-4xl sm:text-6xl md:text-7xl font-black tracking-tight leading-tight mb-6">
+                BİR SEMTİN RUHU,<br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-200 to-gray-400">BİR MİLLETİN ONURU</span>
+            </h1>
+
+            <p class="max-w-2xl mx-auto text-base sm:text-lg text-gray-400 leading-relaxed mb-10 font-light">
+                1903 yılında Serencebey'de bir konak bahçesinde başlayan gizli idmanlardan; Balkan Savaşları'nın matemine, Çanakkale cephesinden Gazi Mustafa Kemal Atatürk'ün Akaretler'deki komşuluğuna uzanan şerefli bir asrın hikayesi.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#ataturk" class="w-full sm:w-auto px-8 py-4 bg-bjkRed hover:bg-bjkDarkRed text-white font-semibold rounded-lg transition shadow-lg shadow-bjkRed/25 flex items-center justify-center gap-2">
+                    <span>Atatürk ve Beşiktaş Bağlılığı</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </a>
+                <a href="#kurulus" class="w-full sm:w-auto px-8 py-4 bg-white text-bjkBlack hover:bg-gray-200 font-semibold rounded-lg transition">
+                    1903 Kuruluş Destanı
+                </a>
+            </div>
+
+            <!-- Önemli İstatistikler / Kilometre Taşları -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-16 pt-10 border-t border-white/10">
+                <div class="p-4">
+                    <div class="font-serif text-3xl sm:text-4xl font-bold text-white">1903</div>
+                    <div class="text-xs text-gray-400 uppercase tracking-wider mt-1">Tescilli İlk Türk Spor Kulübü</div>
+                </div>
+                <div class="p-4">
+                    <div class="font-serif text-3xl sm:text-4xl font-bold text-bjkRed">1911</div>
+                    <div class="text-xs text-gray-400 uppercase tracking-wider mt-1">Resmi Tescil Tarihi</div>
+                </div>
+                <div class="p-4">
+                    <div class="font-serif text-3xl sm:text-4xl font-bold text-white">1924</div>
+                    <div class="text-xs text-gray-400 uppercase tracking-wider mt-1">Armada Türk Bayrağı İzni</div>
+                </div>
+                <div class="p-4">
+                    <div class="font-serif text-3xl sm:text-4xl font-bold text-bjkRed">1941</div>
+                    <div class="text-xs text-gray-400 uppercase tracking-wider mt-1">"Kara Kartal" Lakabının Doğuşu</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- BÖLÜM 1: KURULUŞ (1903) -->
+    <section id="kurulus" class="py-24 bg-bjkDark border-t border-white/5 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-6 space-y-6">
+                    <div class="inline-block px-3 py-1 bg-bjkRed/15 border border-bjkRed/40 rounded text-bjkRed text-xs font-bold tracking-widest uppercase">
+                        Başlangıç • Mart 1903
+                    </div>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold leading-snug">
+                        Serencebey'de Bir Konak Bahçesi: <span class="text-gray-300">Bereket Jimnastik Kulübü</span>
+                    </h2>
+                    <p class="text-gray-300 leading-relaxed">
+                        II. Abdülhamid döneminin istibdat yıllarında, gençlerin bir araya gelip toplanması dahi şüpheyle karşılanırken; 1902 sonbaharında Beşiktaş Serencebey Mahallesi'nde Medine Muhafızı <strong>Osman Paşa'nın konağının bahçesinde</strong> 22 genç spor yapmak üzere buluşmaya başladı.
+                    </p>
+                    <p class="text-gray-400 leading-relaxed">
+                        Mehmet Şamil, Hüseyin Bereket, Ahmet Fetgeri, Mehmet Ali Fetgeri ve Nazımnazif gibi öncü isimlerin yer aldığı bu topluluk; barfiks, paralel, güreş, halter ve jimnastik çalışmaları yapıyordu. Bir akşam hafiyelerin baskınına uğrayan gençler, saraya yakın isimlerin araya girmesiyle <em>"sadece beden eğitimi yaptıklarını, futbol oynamadıklarını"</em> belirterek özel izinle <strong>Mart 1903'te "Bereket Jimnastik Kulübü"nü</strong> kurdular.
+                    </p>
+                    
+                    <div class="bg-bjkCard border-l-4 border-bjkRed p-5 rounded-r-lg">
+                        <p class="text-sm text-gray-200 italic">
+                            "Meşrutiyet'in ilanından sonra kulüp, 13 Ocak 1910 tarihinde Beyoğlu Mutasarrıfı Muhittin Bey'in teşvikiyle <strong>'Beşiktaş Osmanlı Jimnastik Kulübü'</strong> adıyla tescil edilen <strong>ilk Türk spor kulübü</strong> unvanını kazandı."
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Sağ Taraf: Kuruluş Kartları -->
+                <div class="lg:col-span-6 grid sm:grid-cols-2 gap-5">
+                    <div class="eagle-card bg-bjkCard p-6 rounded-xl border border-white/10">
+                        <div class="w-10 h-10 rounded-lg bg-white text-bjkBlack font-serif font-bold flex items-center justify-center mb-4">01</div>
+                        <h3 class="font-bold text-lg mb-2">Çok Branşlı Kültür</h3>
+                        <p class="text-sm text-gray-400 leading-relaxed">
+                            Futboldan önce jimnastik, güreş, boks, eskrim ve atletizmle kurulan Beşiktaş, Türk sporuna olimpiyat düzeyinde sporcular yetiştiren bir okul oldu.
+                        </p>
+                    </div>
+
+                    <div class="eagle-card bg-bjkCard p-6 rounded-xl border border-white/10">
+                        <div class="w-10 h-10 rounded-lg bg-bjkRed text-white font-serif font-bold flex items-center justify-center mb-4">02</div>
+                        <h3 class="font-bold text-lg mb-2">Fetgeri Kardeşler</h3>
+                        <p class="text-sm text-gray-400 leading-relaxed">
+                            Ahmet Fetgeri (Aşeni) ve Mehmet Ali Fetgeri, kulübün kurumsallaşmasında ve Türk spor teşkilatının kurulmasında öncü rol oynadılar.
+                        </p>
+                    </div>
+
+                    <div class="eagle-card bg-bjkCard p-6 rounded-xl border border-white/10">
+                        <div class="w-10 h-10 rounded-lg bg-bjkRed text-white font-serif font-bold flex items-center justify-center mb-4">03</div>
+                        <h3 class="font-bold text-lg mb-2">Semt Takımı Ruhu</h3>
+                        <p class="text-sm text-gray-400 leading-relaxed">
+                            Saray ve okul takımlarının aksine doğrudan Beşiktaş semtinin gençleri ve halkı tarafından kurularak "Halkın Takımı" kimliğini kazandı.
+                        </p>
+                    </div>
+
+                    <div class="eagle-card bg-bjkCard p-6 rounded-xl border border-white/10">
+                        <div class="w-10 h-10 rounded-lg bg-white text-bjkBlack font-serif font-bold flex items-center justify-center mb-4">04</div>
+                        <h3 class="font-bold text-lg mb-2">Şeref Bey'in Mirası</h3>
+                        <p class="text-sm text-gray-400 leading-relaxed">
+                            Ahmet Şerafettin Bey (Şeref Bey), 1911'de futbol şubesini kurarak Beşiktaş futbolunun temellerini attı ve ömrünü kulübe adadı.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BÖLÜM 2: RENKLERİN HİKAYESİ (KIRMIZI-BEYAZ'DAN SİYAH-BEYAZ'A) -->
+    <section id="renkler" class="py-24 bg-bjkBlack border-t border-white/10 relative overflow-hidden">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-bjkRed text-xs font-bold tracking-[0.25em] uppercase">Bir Matem ve Vefa Yemini</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold mt-3 mb-5">Kırmızı-Beyaz'dan Siyah-Beyaz'a</h2>
+                <p class="text-gray-400">
+                    Beşiktaş'ın renkleri bir estetik tercih değil, vatan toprakları kaybedilirken tutulan tarihi bir yasın simgesidir.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 items-stretch">
+                <!-- Kırmızı Beyaz Dönemi -->
+                <div class="rounded-2xl p-8 bg-gradient-to-br from-bjkDarkRed/40 via-bjkCard to-bjkCard border border-bjkRed/40 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="px-3 py-1 bg-bjkRed text-white text-xs font-bold rounded uppercase">1903 – 1912</span>
+                            <div class="flex gap-1.5">
+                                <span class="w-5 h-5 rounded-full bg-bjkRed border border-white/30"></span>
+                                <span class="w-5 h-5 rounded-full bg-white border border-white/30"></span>
+                            </div>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold mb-4">İlk Renkler: Kırmızı ve Beyaz</h3>
+                        <p class="text-gray-300 text-sm leading-relaxed mb-4">
+                            1903 yılında kulüp kurulduğunda, kurucular Türk bayrağından ilham alarak kulübün ilk renklerini <strong>Kırmızı ve Beyaz</strong> olarak belirlediler. Rozetlerde ve formalarda bu iki renk kullanılıyordu.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-white/10 text-xs text-gray-400">
+                        * Bu kırmızı tonu bugün hala Beşiktaş armasının tam kalbindeki Türk bayrağında yaşamaktadır.
+                    </div>
+                </div>
+
+                <!-- Siyah Beyaz Dönemi -->
+                <div class="rounded-2xl p-8 bg-gradient-to-br from-white/10 via-bjkCard to-bjkBlack border border-white/30 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="px-3 py-1 bg-white text-bjkBlack text-xs font-bold rounded uppercase">1912'den Sonsuza</span>
+                            <div class="flex gap-1.5">
+                                <span class="w-5 h-5 rounded-full bg-black border border-white"></span>
+                                <span class="w-5 h-5 rounded-full bg-white border border-black"></span>
+                            </div>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold mb-4">Balkan Savaşı ve Siyahın Doğuşu</h3>
+                        <p class="text-gray-300 text-sm leading-relaxed mb-4">
+                            1912-1913 Balkan Savaşları sırasında Osmanlı Devleti Rumeli'deki topraklarını kaybetti. Aralarında Beşiktaşlı sporcuların da bulunduğu binlerce genç şehit düştü. Bu büyük acı üzerine kulüp yöneticileri tarihi bir karar aldı: <strong>Balkan toprakları geri alınana dek Kırmızı renk çıkarılacak, yerine yas rengi olan SİYAH konulacaktı.</strong>
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-white/10 text-xs text-gray-300 font-medium">
+                        "O topraklar geri alınamadığı için Beşiktaş, şehitlerinin anısına sonsuza dek Siyah-Beyaz kaldı."
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BÖLÜM 3: ATATÜRK VE BEŞİKTAŞ (ÖZEL BÖLÜM) -->
+    <section id="ataturk" class="py-24 bg-gradient-to-b from-bjkDark via-[#160a0c] to-bjkDark border-y border-bjkRed/30 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Üst Başlık Alanı -->
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-16 gap-6">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded bg-bjkRed text-white text-xs font-bold tracking-widest uppercase mb-4">
+                        <span>Tarihi Vefa ve Komşuluk</span>
+                    </div>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-bold text-white">
+                        Gazi Mustafa Kemal Atatürk <br>
+                        <span class="text-bjkRed">& Beşiktaş</span>
+                    </h2>
+                </div>
+                <p class="max-w-xl text-gray-300 text-sm sm:text-base leading-relaxed">
+                    Atatürk ile Beşiktaş arasındaki bağ, sıradan bir ilgi değil; komşuluk, aile emaneti, Kurtuluş Savaşı dayanışması ve Cumhuriyet gençliğine duyulan güvenin somut tarihidir.
+                </p>
+            </div>
+
+            <!-- Atatürk Alıntı Vurgusu -->
+            <div class="mb-14 p-8 sm:p-10 rounded-2xl bg-bjkBlack/80 border border-white/15 relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-2 h-full bg-bjkRed"></div>
+                <blockquote class="font-serif text-xl sm:text-2xl text-white leading-relaxed mb-4">
+                    "Ben sporcunun zeki, çevik ve aynı zamanda ahlaklısını severim."
+                </blockquote>
+                <div class="flex flex-wrap items-center justify-between gap-4 text-sm text-gray-400">
+                    <span>— Mustafa Kemal Atatürk</span>
+                    <span class="text-bjkRed font-medium">Beşiktaş Kulübü'nü bizzat ziyaret eden ilk devlet adamı (1914)</span>
+                </div>
+            </div>
+
+            <!-- 4 Temel Tarihi Başlık -->
+            <div class="grid md:grid-cols-2 gap-8">
+                
+                <!-- Kart 1: Akaretler Komşuluğu -->
+                <div class="eagle-card bg-bjkCard/90 p-8 rounded-2xl border border-white/10">
+                    <div class="flex items-center gap-4 mb-5">
+                        <div class="w-12 h-12 rounded-full bg-bjkRed/20 border border-bjkRed flex items-center justify-center text-bjkRed font-serif font-bold text-xl">I</div>
+                        <h3 class="font-serif text-xl font-bold">Akaretler 76 Numara: Kapı Komşuluğu</h3>
+                    </div>
+                    <p class="text-gray-300 text-sm leading-relaxed mb-4">
+                        Mustafa Kemal, Trablusgarp ve Balkan Savaşları döneminde annesi <strong>Zübeyde Hanım</strong> ve kız kardeşi <strong>Makbule Hanım</strong>'ı Beşiktaş Akaretler'deki 76 numaralı eve yerleştirdi. Beşiktaş Kulübü'nün binası da hemen birkaç adım ötedeydi.
+                    </p>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        1914 yılında kulübü bizzat ziyaret eden Mustafa Kemal, kulübün kurucularından Ahmet Fetgeri ve Fuat Balkan ile yakın dostluk kurdu. Gençlerin jimnastik ve güreş idmanlarını izleyerek gelecekte vatanı savunacak neslin burada yetiştiğini gördü.
+                    </p>
+                </div>
+
+                <!-- Kart 2: Zübeyde Hanım Emaneti -->
+                <div class="eagle-card bg-bjkCard/90 p-8 rounded-2xl border border-white/10">
+                    <div class="flex items-center gap-4 mb-5">
+                        <div class="w-12 h-12 rounded-full bg-white/10 border border-white/40 flex items-center justify-center text-white font-serif font-bold text-xl">II</div>
+                        <h3 class="font-serif text-xl font-bold">"Annem Önce Allah'a, Sonra Size Emanet"</h3>
+                    </div>
+                    <p class="text-gray-300 text-sm leading-relaxed mb-4">
+                        Mustafa Kemal Paşa, 16 Mayıs 1919'da Bandırma Vapuru ile Samsun'a doğru yola çıkmadan hemen önce Akaretler'deki evinde annesi ve kız kardeşiyle vedalaştı.
+                    </p>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Bu tarihi ayrılık sırasında Beşiktaş Kulübü'nün önde gelen yöneticilerine dönerek; <strong>"Annemi ve kardeşimi önce Allah'a, sonra Beşiktaşlılara emanet ediyorum"</strong> dedi. Milli Mücadele boyunca Beşiktaşlı gençler geceleri Akaretler'deki evin önünde nöbet tutarak Zübeyde Hanım'ı işgal güçlerinin baskılarından korudu.
+                    </p>
+                </div>
+
+                <!-- Kart 3: 19 Mayıs'ın İlhamı -->
+                <div class="eagle-card bg-bjkCard/90 p-8 rounded-2xl border border-white/10">
+                    <div class="flex items-center gap-4 mb-5">
+                        <div class="w-12 h-12 rounded-full bg-white/10 border border-white/40 flex items-center justify-center text-white font-serif font-bold text-xl">III</div>
+                        <h3 class="font-serif text-xl font-bold">İdman Bayramı'ndan 19 Mayıs'a</h3>
+                    </div>
+                    <p class="text-gray-300 text-sm leading-relaxed mb-4">
+                        Beşiktaş Kulübü yöneticileri, I. Dünya Savaşı'nın zorlu günlerinde bile gençleri dinç tutmak için 1916 yılında <strong>"İdman Bayramı"</strong> adıyla büyük jimnastik gösterileri düzenledi.
+                    </p>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Atatürk, Samsun'a çıkış tarihi olan 19 Mayıs'ın gençliğe armağan edilmesi sürecinde, Beşiktaşlı kurucu Ahmet Fetgeri Bey'in teklifi ve kulübün yıllardır düzenlediği İdman Bayramı geleneğinden büyük ilham aldı. Böylece 19 Mayıs, Gençlik ve Spor Bayramı olarak tarihe geçti.
+                    </p>
+                </div>
+
+                <!-- Kart 4: Cepheye Koşan Sporcular & Türk Bayrağı -->
+                <div class="eagle-card bg-bjkCard/90 p-8 rounded-2xl border border-white/10">
+                    <div class="flex items-center gap-4 mb-5">
+                        <div class="w-12 h-12 rounded-full bg-bjkRed/20 border border-bjkRed flex items-center justify-center text-bjkRed font-serif font-bold text-xl">IV</div>
+                        <h3 class="font-serif text-xl font-bold">Milli Mücadele ve Armadaki Ay-Yıldız</h3>
+                    </div>
+                    <p class="text-gray-300 text-sm leading-relaxed mb-4">
+                        Kurtuluş Savaşı başladığında Beşiktaş Kulübü adeta bir cephane ve gönüllü merkezine dönüştü. Kulüp üyeleri Anadolu'ya silah kaçırılmasında görev aldı, onlarca sporcu cephede şehit düştü.
+                    </p>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Cumhuriyet'in ilanından hemen sonra, <strong>16 Mayıs 1924'te</strong> Yunanistan Milli Takımı ile oynanan maçta Türkiye'yi tek başına temsil eden Beşiktaş'a, bizzat Atatürk ve Bakanlar Kurulu kararıyla <strong>armasında Türk Bayrağı taşıma onuru</strong> verildi.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- BÖLÜM 4: KRONOLOJİK ZAMAN TÜNELİ -->
+    <section id="zaman-tuneli" class="py-24 bg-bjkBlack">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-bjkRed text-xs font-bold tracking-[0.25em] uppercase">Asırlık Çınar</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-2">Tarihin Dönüm Noktaları</h2>
+            </div>
+
+            <div class="relative border-l-2 border-white/20 ml-4 sm:ml-8 space-y-12">
+                
+                <!-- Olay 1 -->
+                <div class="relative pl-8 sm:pl-12">
+                    <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-bjkRed ring-4 ring-bjkBlack"></span>
+                    <span class="text-xs font-bold text-bjkRed tracking-wider uppercase">Mart 1903</span>
+                    <h3 class="font-serif text-xl font-bold text-white mt-1">Bereket Jimnastik Kulübü Kuruldu</h3>
+                    <p class="text-gray-400 text-sm mt-2 leading-relaxed">
+                        Serencebey'de Osman Paşa Konağı'nda 22 genç tarafından temelleri atıldı. İlk renkler Kırmızı-Beyaz olarak belirlendi.
+                    </p>
+                </div>
+
+                <!-- Olay 2 -->
+                <div class="relative pl-8 sm:pl-12">
+                    <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-white ring-4 ring-bjkBlack"></span>
+                    <span class="text-xs font-bold text-gray-400 tracking-wider uppercase">13 Ocak 1910</span>
+                    <h3 class="font-serif text-xl font-bold text-white mt-1">Tescil Edilen İlk Türk Spor Kulübü</h3>
+                    <p class="text-gray-400 text-sm mt-2 leading-relaxed">
+                        Osmanlı Cemiyetler Kanunu kapsamında resmi olarak kayıt altına alınan ilk Türk spor kulübü unvanını aldı.
+                    </p>
+                </div>
+
+                <!-- Olay 3 -->
+                <div class="relative pl-8 sm:pl-12">
+                    <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-bjkRed ring-4 ring-bjkBlack"></span>
+                    <span class="text-xs font-bold text-bjkRed tracking-wider uppercase">1912 - 1913</span>
+                    <h3 class="font-serif text-xl font-bold text-white mt-1">Balkan Savaşları ve Siyah-Beyaz Renkler</h3>
+                    <p class="text-gray-400 text-sm mt-2 leading-relaxed">
+                        Kaybedilen vatan toprakları ve şehit düşen sporcular anısına kırmızı renk yerine yas rengi siyah kabul edildi.
+                    </p>
+                </div>
+
+                <!-- Olay 4 -->
+                <div class="relative pl-8 sm:pl-12">
+                    <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-white ring-4 ring-bjkBlack"></span>
+                    <span class="text-xs font-bold text-gray-400 tracking-wider uppercase">1924</span>
+                    <h3 class="font-serif text-xl font-bold text-white mt-1">Armada Türk Bayrağı Taşıma Hakkı</h3>
+                    <p class="text-gray-400 text-sm mt-2 leading-relaxed">
+                        Türk Milli Takımı'nı temsilen sahaya çıkan Beşiktaş'a, Bakanlar Kurulu kararıyla armasında Ay-Yıldız taşıma imtiyazı tanındı.
+                    </p>
+                </div>
+
+                <!-- Olay 5 -->
+                <div class="relative pl-8 sm:pl-12">
+                    <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-bjkRed ring-4 ring-bjkBlack"></span>
+                    <span class="text-xs font-bold text-bjkRed tracking-wider uppercase">19 Ocak 1941</span>
+                    <h3 class="font-serif text-xl font-bold text-white mt-1">"Kara Kartallar" Efsanesinin Doğuşu</h3>
+                    <p class="text-gray-400 text-sm mt-2 leading-relaxed">
+                        Şeref Stadı'nda Süleymaniye karşısında fırtına gibi esen Beşiktaşlı futbolculara, tribündeki balıkçı Mehmet Galin'in <em>"Haydi Kara Kartallar, hücum edin Kara Kartallar!"</em> tezahüratı kulübün ölümsüz sembolü oldu.
+                    </p>
+                </div>
+
+                <!-- Olay 6 -->
+                <div class="relative pl-8 sm:pl-12">
+                    <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-white ring-4 ring-bjkBlack"></span>
+                    <span class="text-xs font-bold text-gray-400 tracking-wider uppercase">1991 - 1992</span>
+                    <h3 class="font-serif text-xl font-bold text-white mt-1">Türkiye'nin İlk ve Tek Namağlup Şampiyonu</h3>
+                    <p class="text-gray-400 text-sm mt-2 leading-relaxed">
+                        Gordon Milne yönetiminde, Süleyman Seba başkanlığındaki efsane kadro (Metin-Ali-Feyyaz), 30 maçta hiç yenilmeden lig tarihinin tek namağlup şampiyonu oldu.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- BÖLÜM 5: ARMA VE SEMBOL ANALİZİ -->
+    <section id="semboller" class="py-24 bg-bjkDark border-t border-white/10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div
